@@ -91,6 +91,10 @@ function SecondOpinion() {
 function Ledger() {
   return (
     <>
+      <blockquote className="ledger-said">
+        <p lang="ur-Latn">“Ali ne 500 diye aur Ahmed ne 1200, nahi 1500 ka saman udhaar liya.”</p>
+        <footer>Ali paid 500, and Ahmed took goods worth 1200, no, 1500, on credit.</footer>
+      </blockquote>
       <table className="ledger">
         <thead>
           <tr>

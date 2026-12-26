@@ -16,7 +16,7 @@ const archivo = localFont({
 
 const title = 'Hassan Raza Shaikh, AI student and builder';
 const description =
-  'I train models, build products around them, and check if the results hold up. Take a five-question test on my work.';
+  'Third-year AI student at GIK Institute. I train models, build products people can open and use, and check if the results hold up.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioData.siteUrl),
@@ -30,18 +30,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#ffffff' };
 
-/** Answers are only folded away when JavaScript can open them again. */
-const markJs = "document.documentElement.classList.add('js')";
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={archivo.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: markJs }} />
-      </head>
+    <html lang="en-GB" className={archivo.variable}>
       <body>
-        <a className="skip" href="#paper">
-          Skip to the questions
+        <a className="skip" href="#why">
+          Skip to the content
         </a>
         <TimingTrack />
         <Navigation />

@@ -1,7 +1,11 @@
 import type { PortfolioData } from '@/types/portfolio';
 
 const GITHUB = 'https://github.com/Hassan-Raza-Shaikh';
-const POST = 'https://www.linkedin.com/feed/update/urn:li:';
+const LIVE = {
+  swapsafe: 'https://swapsafe-delta.vercel.app',
+  udhaaros: 'https://32-202-59-136.sslip.io',
+  courseHub: 'https://www.gikicoursehub.app',
+};
 
 /**
  * Every number on the site lives here. Before changing one, check it against the
@@ -15,116 +19,130 @@ export const portfolioData: PortfolioData = {
   linkedin: 'https://www.linkedin.com/in/hassan-shaikh-36a744284/',
   github: GITHUB,
 
-  questions: [
+  reasons: [
     {
-      id: 'q1',
-      ask: 'We rebuilt a published AI job scheduler and raced it against simple rules. Which one finished the jobs fastest?',
-      options: [
-        'The reinforcement learning agent from the paper',
-        'The simple rule the paper compared it with',
-        'That same rule, with short jobs moved to the front',
+      claim: 'I build things you can open right now.',
+      proof: 'SwapSafe, UdhaarOS and GIKI Course Hub are all live.',
+      links: [
+        { label: 'SwapSafe', url: LIVE.swapsafe },
+        { label: 'UdhaarOS', url: LIVE.udhaaros },
+        { label: 'Course Hub', url: LIVE.courseHub },
       ],
-      answer: 2,
-      result: 'Two extra lines of logic won.',
-      body: [
-        'An AI cloud has to decide which job gets a GPU next, and a 2025 IEEE paper trained a reinforcement learning agent to do it. There was no public code, so we rebuilt the simulator and the agent from the text and timed real jobs on a Tesla T4 GPU and a Xeon CPU.',
-        'Rebuilt as described, the agent did no better than first come, first served. Moving short jobs to the front of the paper’s own simple rule beat that rule by 5 to 36%.',
-      ],
-      project: 'RL job scheduler, rebuilt',
-      credit: 'Operating Systems project, group of five, Oct to Dec 2026. We’re writing it up as a paper, so the code is still private.',
-      figure: 'scheduler',
+    },
+    {
+      claim: 'I place in competitions.',
+      proof:
+        '2nd at AI Battle Arena, where the last round was video generation. 3rd runner-up at AWSome Build Hackathon and 4th at HackGit v2.',
       links: [],
     },
     {
-      id: 'q2',
-      ask: 'EU law watches AI models trained with more than 10²⁵ operations. Out of 1,104 notable models, how many can we show are past that line?',
-      options: ['26', '148', '522'],
-      answer: 0,
-      result: '26 are past it, and 556 never said.',
-      body: [
-        'We turned Epoch AI’s public dataset into a knowledge graph, wrote the EU AI Act’s threshold as logic, and let a reasoner classify every model.',
-        'The 556 is the part I find more interesting. Those models don’t report how much compute they used, so the reasoner leaves them as unknown. A spreadsheet filter would have passed them as safe.',
-      ],
-      project: 'AI Act Radar',
-      credit: 'Knowledge Representation project with Hamza Arif, Dec 2026.',
-      figure: 'radar',
-      links: [{ label: 'Code and report', url: `${GITHUB}/ai-act-radar` }],
+      claim: 'I check my own work.',
+      proof:
+        'Two of my team’s three models on 105,000 student records turned out to be predicting their own inputs. I found it, and we threw those scores out.',
+      links: [],
     },
     {
-      id: 'q3',
-      ask: 'I gave a small maths model 5,624 extra worked solutions, every one of them checked. What happened to its accuracy?',
-      options: ['It went up', 'It stayed level', 'It went down'],
-      answer: 2,
-      result: 'It went from 49 right to 34.',
-      body: [
-        'My first guess was fractions. None of the extra problems had a fraction in the answer, and 37% of the real ones did. So I made a second set that matched the real mix, and that didn’t beat the real problems either.',
-        'This is part of my research with Dr. Khurram Jadoon on a tutor that adapts to how each student likes to solve a problem. It’s one training run per setup on a small test set, so I treat it as a strong hint for now.',
-      ],
-      project: 'Preference learning in education',
-      credit: 'Research assistant at GIKI, Jul 2026 to now.',
-      figure: 'extra-data',
-      links: [{ label: 'Code and full results', url: `${GITHUB}/Preference-Learning-in-Education` }],
+      claim: 'I’m near the top of my class.',
+      proof: '3rd in my AI cohort with a CGPA of 3.64, and on the Dean’s Roll of Honor in all 4 semesters so far.',
+      links: [],
     },
     {
-      id: 'q4',
-      ask: 'Our AI marker got 33 marks wrong on ten handwritten scripts. How many of those did its own second opinion flag?',
-      options: ['8', '20', '31'],
-      answer: 1,
-      result: '20 of the 33, with 55 false alarms.',
+      claim: 'I can explain AI to beginners.',
+      proof: 'Two lectures for students from non-technical backgrounds, and 100 students over 8 weeks as a boot camp TA.',
+      links: [],
+    },
+    {
+      claim: 'I can run the event too.',
+      proof: 'I was one of the student heads of IEEE ICET 2026, with 125 presenters, chairs and guests and 28 volunteers.',
+      links: [],
+    },
+  ],
+
+  cases: [
+    {
+      id: 'udhaaros',
+      name: 'UdhaarOS',
+      headline: 'A shopkeeper talks, and the ledger gets written.',
       body: [
-        'Classify marks handwritten assignments against a rubric, and it runs on one laptop, so nobody’s script goes to a cloud service. A vision-language model proposes each mark, then a small model we trained scores it again. When the two disagree, a person has a look.',
-        'On those ten scripts, which we kept aside for testing, the average error was 0.43 marks a part. The person marking still has the last word.',
+        'Almost every shop around us runs on udhaar (credit), and most of it lives in a register or in the shopkeeper’s head. With UdhaarOS you send a voice note in Urdu, Roman Urdu or English and it becomes ledger entries. The AI only reads the sentence, and plain code does the sums.',
+        'Hamza Arif and I built it at AWSome Build Hackathon 1.0, which I was also helping to organise, and we came 3rd runner-up.',
       ],
-      project: 'Classify',
+      credit: 'Dec 2026. All data in the demo is made up.',
+      shot: {
+        src: '/work/udhaaros.webp',
+        alt: 'UdhaarOS new entry screen with one large microphone button and the words Dabayein aur bolein, press and speak.',
+      },
+      figure: 'ledger',
+      links: [
+        { label: 'Live demo', url: LIVE.udhaaros },
+        { label: 'Code', url: `${GITHUB}/awsome-hackathon` },
+      ],
+    },
+    {
+      id: 'swapsafe',
+      name: 'SwapSafe',
+      headline: 'A safer way to buy a gift card from a stranger.',
+      body: [
+        'Gift cards and game accounts get sold in Discord and WhatsApp chats, and one side always has to go first and hope. Here the buyer’s money waits in a smart contract until the code is delivered, and AI flags the listings that look like scams before anyone pays.',
+        'If the code turns out to be dead, three random jurors look at the proof and vote.',
+      ],
+      credit: 'Built for BASECAMP 2026, Nov 2026. The demo runs on test money, so you can try it without a wallet.',
+      shot: {
+        src: '/work/swapsafe.webp',
+        alt: 'SwapSafe listing page. A lifetime Netflix account for Rs 499 is stamped likely scam, with the reasons beside it.',
+      },
+      links: [
+        { label: 'Live demo', url: LIVE.swapsafe },
+        { label: 'Code', url: `${GITHUB}/swapsafe` },
+      ],
+    },
+    {
+      id: 'classify',
+      name: 'Classify',
+      headline: 'An AI marker that gets a second opinion.',
+      body: [
+        'Classify marks handwritten assignments against a rubric, and it runs on one laptop, so nobody’s script goes to a cloud service. One model proposes each mark, then a small model we trained scores it again. When the two disagree, a person has a look.',
+        'On ten scripts we kept aside, the second opinion caught 20 of the 33 marks the first model got wrong, with 55 false alarms. The average error was 0.43 marks a part, and the person marking still has the last word.',
+      ],
       credit: 'Deep Neural Networks project, team of three, Nov to Dec 2026.',
       figure: 'second-opinion',
       links: [{ label: 'Code and results', url: `${GITHUB}/Assignment-Grader-and-Evaluator` }],
     },
     {
-      id: 'q5',
-      ask: 'A shopkeeper says this into a phone. What goes on Ahmed’s account?',
-      quote: {
-        text: 'Ali ne 500 diye aur Ahmed ne 1200, nahi 1500 ka saman udhaar liya.',
-        gloss: 'Ali paid 500, and Ahmed took goods worth 1200, no, 1500, on credit.',
-      },
-      options: ['Rs 1,200', 'Rs 1,500', 'Rs 2,700'],
-      answer: 1,
-      result: 'Rs 1,500. The first number was a slip.',
-      body: [
-        'Almost every shop around us runs on udhaar (credit), and most of it lives in a register or in the shopkeeper’s head. With UdhaarOS you send a voice note in Urdu, Roman Urdu or English and it becomes ledger entries. The AI only reads the sentence, and plain code does the sums.',
-        'Hamza Arif and I built it at AWSome Build Hackathon 1.0, which I was also helping to organise, and we came 3rd runner-up.',
-      ],
-      project: 'UdhaarOS',
-      credit: 'AWS Student Builder Group GIKI, Dec 2026. All data in the demo is made up.',
-      figure: 'ledger',
-      links: [
-        { label: 'Live demo', url: 'https://32-202-59-136.sslip.io' },
-        { label: 'Code', url: `${GITHUB}/awsome-hackathon` },
-      ],
-    },
-  ],
-
-  shots: [
-    {
-      src: '/work/swapsafe.webp',
-      alt: 'SwapSafe listing page. A lifetime Netflix account for Rs 499 is stamped likely scam, with the reasons beside it.',
-      name: 'SwapSafe',
-      caption: 'Buying a gift card from a stranger online. The money waits in a contract, and AI flags the listings that look like scams.',
-      url: 'https://swapsafe-delta.vercel.app',
-    },
-    {
-      src: '/work/udhaaros.webp',
-      alt: 'UdhaarOS new entry screen with one large microphone button and the words Dabayein aur bolein, press and speak.',
-      name: 'UdhaarOS',
-      caption: 'One big button, because the person using it is busy with a customer.',
-      url: 'https://32-202-59-136.sslip.io',
-    },
-    {
-      src: '/work/ai-act-radar.webp',
-      alt: 'AI Act Radar chart of notable AI models by release date and training compute, with 26 red dots past the EU threshold line.',
+      id: 'radar',
       name: 'AI Act Radar',
-      caption: 'Notable AI models by how much compute they were trained with, and the EU’s line drawn across.',
-      url: `${GITHUB}/ai-act-radar`,
+      headline: '26 AI models are past the EU’s line, and 556 never said.',
+      body: [
+        'EU law watches AI models trained with more than 10²⁵ operations. We turned Epoch AI’s public dataset of 1,104 notable models into a knowledge graph, wrote that threshold as logic, and let a reasoner classify every one.',
+        'The 556 is the part I find more interesting. Those models don’t report how much compute they used, so the reasoner leaves them as unknown. A spreadsheet filter would have passed them as safe.',
+      ],
+      credit: 'Knowledge Representation project with Hamza Arif, Dec 2026.',
+      figure: 'radar',
+      links: [{ label: 'Code and report', url: `${GITHUB}/ai-act-radar` }],
+    },
+    {
+      id: 'scheduler',
+      name: 'RL job scheduler, rebuilt',
+      headline: 'We rebuilt a published AI scheduler, and two extra lines of logic beat it.',
+      body: [
+        'An AI cloud has to decide which job gets a GPU next, and a 2025 IEEE paper trained a reinforcement learning agent to do it. There was no public code, so we rebuilt the simulator and the agent from the text and timed real jobs on a Tesla T4 GPU and a Xeon CPU.',
+        'Rebuilt as described, the agent did no better than first come, first served. Moving short jobs to the front of the paper’s own simple rule beat that rule by 5 to 36%.',
+      ],
+      credit: 'Operating Systems project, group of five, Oct to Dec 2026. We’re writing it up as a paper, so the code is still private.',
+      figure: 'scheduler',
+      links: [],
+    },
+    {
+      id: 'extra-data',
+      name: 'Preference learning in education',
+      headline: 'More training data made my maths model worse.',
+      body: [
+        'I gave it 5,624 extra worked solutions, every one of them checked, and it went from 49 right to 34. My first guess was fractions. None of the extra problems had a fraction in the answer, and 37% of the real ones did. So I made a second set that matched the real mix, and that didn’t beat the real problems either.',
+        'This is part of my research with Dr. Khurram Jadoon on a tutor that adapts to how each student likes to solve a problem. It’s one training run per setup on a small test set, so I treat it as a strong hint for now.',
+      ],
+      credit: 'Research assistant at GIKI, Jul 2026 to now.',
+      figure: 'extra-data',
+      links: [{ label: 'Code and full results', url: `${GITHUB}/Preference-Learning-in-Education` }],
     },
   ],
 
@@ -132,15 +150,6 @@ export const portfolioData: PortfolioData = {
     {
       title: 'Products',
       items: [
-        {
-          name: 'SwapSafe',
-          what: 'Escrow for gift cards and game accounts, with AI flags on scam listings. Built for BASECAMP 2026.',
-          when: 'Nov 2026',
-          links: [
-            { label: 'Live', url: 'https://swapsafe-delta.vercel.app' },
-            { label: 'Code', url: `${GITHUB}/swapsafe` },
-          ],
-        },
         {
           name: 'GIKI FYP Portal',
           what: 'A searchable archive of final-year projects, plus proposals, panels and marking. Team project, being set up with university IT.',
@@ -157,7 +166,7 @@ export const portfolioData: PortfolioData = {
           name: 'GIKI Course Hub',
           what: 'Past papers, notes and slides for every course, in one place. Emaan Swati designed it, I did a lot of the debugging.',
           when: '2025 to 2026',
-          links: [{ label: 'Live', url: 'https://www.gikicoursehub.app' }],
+          links: [{ label: 'Live', url: LIVE.courseHub }],
         },
         {
           name: 'Sentinel AI',
@@ -277,29 +286,6 @@ export const portfolioData: PortfolioData = {
       where: 'Google Developer Groups on Campus, GIKI',
       when: 'Nov 2025 to now',
       detail: 'Led the prompt engineering workshop and helped organise HackGit v2.',
-    },
-  ],
-
-  posts: [
-    {
-      hook: 'University is the scariest place to be…',
-      about: 'On saying yes to one thing and ending up with a whole platter.',
-      url: `${POST}share:7495483517028499456`,
-    },
-    {
-      hook: 'From having no idea what I was getting into to getting 2nd place',
-      about: 'AI Battle Arena at FAST-NUCES, where the last round was video generation.',
-      url: `${POST}ugcPost:7523677462292135936`,
-    },
-    {
-      hook: 'I made a mistake last year',
-      about: 'On racing to 100 online courses, and what I missed while doing it.',
-      url: `${POST}share:7473252201700794370`,
-    },
-    {
-      hook: 'This Semester Really Let Me Have it',
-      about: 'On what’s left for me to bring when AI can write the code.',
-      url: `${POST}share:7471659450748203008`,
     },
   ],
 

@@ -5,21 +5,27 @@ export interface Link {
 
 export type FigureId = 'scheduler' | 'radar' | 'extra-data' | 'second-opinion' | 'ledger';
 
-export interface Question {
+/** One filled-in option under "Why should you notice me?" */
+export interface Reason {
+  claim: string;
+  proof: string;
+  links: Link[];
+}
+
+export interface Shot {
+  src: string;
+  alt: string;
+}
+
+/** A project shown in full, with its result as the headline */
+export interface Case {
   id: string;
-  /** What the visitor is asked */
-  ask: string;
-  /** Optional line shown between the question and the options */
-  quote?: { text: string; gloss: string };
-  options: string[];
-  /** Index into options */
-  answer: number;
-  /** Headline of the answer block */
-  result: string;
+  name: string;
+  headline: string;
   body: string[];
-  project: string;
   credit: string;
-  figure: FigureId;
+  shot?: Shot;
+  figure?: FigureId;
   links: Link[];
 }
 
@@ -35,25 +41,11 @@ export interface WorkGroup {
   items: WorkItem[];
 }
 
-export interface Shot {
-  src: string;
-  alt: string;
-  name: string;
-  caption: string;
-  url: string;
-}
-
 export interface Role {
   title: string;
   where: string;
   when: string;
   detail: string;
-}
-
-export interface Post {
-  hook: string;
-  about: string;
-  url: string;
 }
 
 export interface RecordRow {
@@ -68,11 +60,10 @@ export interface PortfolioData {
   cv: string;
   linkedin: string;
   github: string;
-  questions: Question[];
-  shots: Shot[];
+  reasons: Reason[];
+  cases: Case[];
   work: WorkGroup[];
   roles: Role[];
-  posts: Post[];
   record: RecordRow[];
   skills: RecordRow[];
 }

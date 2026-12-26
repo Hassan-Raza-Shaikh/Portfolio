@@ -9,7 +9,6 @@ const config: Config = {
         band: 'var(--band)',
         drop: 'var(--drop)',
         pencil: 'var(--pencil)',
-        key: 'var(--key)',
       },
     },
   },

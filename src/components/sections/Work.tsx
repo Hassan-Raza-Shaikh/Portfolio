@@ -1,25 +1,10 @@
-import Image from 'next/image';
 import { portfolioData } from '@/lib/portfolioData';
 
 export default function Work() {
-  const { shots, work } = portfolioData;
   return (
-    <section className="work" id="work">
-      <h2 className="section-title">The rest of the work</h2>
-
-      <ul className="shots">
-        {shots.map((s) => (
-          <li key={s.name}>
-            <a href={s.url}>
-              <Image src={s.src} alt={s.alt} width={1440} height={900} sizes="(min-width: 900px) 60vw, 92vw" />
-              <strong>{s.name}</strong>
-            </a>
-            <p>{s.caption}</p>
-          </li>
-        ))}
-      </ul>
-
-      {work.map((group) => (
+    <section className="work" id="more-work">
+      <h2 className="section-title">More of my work</h2>
+      {portfolioData.work.map((group) => (
         <div className="work-group" key={group.title}>
           <h3>{group.title}</h3>
           <ul>
