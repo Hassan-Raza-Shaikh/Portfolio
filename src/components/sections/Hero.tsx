@@ -1,5 +1,4 @@
 import NameGrid from '@/components/common/NameGrid';
-import ShowAnswers from '@/components/common/ShowAnswers';
 import { portfolioData } from '@/lib/portfolioData';
 
 export default function Hero() {
@@ -11,19 +10,19 @@ export default function Hero() {
       <div className="hero-text">
         <h1>
           <span className="sr-only">{portfolioData.name}. </span>
-          I go looking for problems.
+          I build AI products, then try to prove them wrong.
         </h1>
         <p>
-          I’m Hassan, a third-year AI student at GIK Institute in Pakistan. I train models, build products around
-          them, and then check if the results hold up. A few times they didn’t, and those turned out to be the
-          interesting ones.
+          I’m Hassan, a third-year AI student at GIK Institute in Pakistan. I train models, build products people can
+          open and use, and check if the results hold up. I also teach AI to beginners and help run student tech events.
         </p>
-        <p>So here’s a test on my work. Five questions, one mark each, and you don’t need to study for it.</p>
         <div className="actions">
-          <a className="btn btn-solid" href="#q1">
-            Start question 1
+          <a className="btn btn-solid" href="#work">
+            See my work
           </a>
-          <ShowAnswers className="btn" />
+          <a className="btn" href={portfolioData.cv}>
+            Download my CV
+          </a>
         </div>
       </div>
     </section>

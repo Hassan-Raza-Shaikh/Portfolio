@@ -1,21 +1,18 @@
 import Hero from '@/components/sections/Hero';
-import Paper from '@/components/sections/Paper';
+import Reasons from '@/components/sections/Reasons';
+import Cases from '@/components/sections/Cases';
 import Work from '@/components/sections/Work';
 import People from '@/components/sections/People';
-import Posts from '@/components/sections/Posts';
 import Record from '@/components/sections/Record';
-import { PaperProvider } from '@/components/common/PaperProvider';
 
 export default function Home() {
   return (
     <>
-      <PaperProvider>
-        <Hero />
-        <Paper />
-      </PaperProvider>
+      <Hero />
+      <Reasons />
+      <Cases />
       <Work />
       <People />
-      <Posts />
       <Record />
     </>
   );

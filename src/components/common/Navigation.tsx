@@ -1,10 +1,10 @@
 import { portfolioData } from '@/lib/portfolioData';
 
 const SECTIONS = [
-  { href: '#paper', label: 'Questions' },
+  { href: '#why', label: 'Why me' },
   { href: '#work', label: 'Work' },
   { href: '#people', label: 'Teaching' },
-  { href: '#posts', label: 'Posts' },
+  { href: '#record', label: 'Record' },
   { href: '#contact', label: 'Contact' },
 ];
 
