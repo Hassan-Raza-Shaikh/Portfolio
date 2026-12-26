@@ -1,57 +1,78 @@
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-  featured: boolean;
-}
-
-export interface Skill {
-  category: string;
-  items: string[];
-}
-
-export interface Experience {
-  title: string;
-  company: string;
-  period: string;
-  description: string;
-  highlights: string[];
-}
-
-export interface Education {
-  degree: string;
-  school: string;
-  year: string;
-  field: string;
-}
-
-export interface Certification {
-  name: string;
-  issuer: string;
-  date: string;
-  url?: string;
-  highlights?: string[];
-}
-
-export interface SocialLink {
-  name: string;
+export interface Link {
+  label: string;
   url: string;
-  icon: string;
+}
+
+export type FigureId = 'scheduler' | 'radar' | 'extra-data' | 'second-opinion' | 'ledger';
+
+export interface Question {
+  id: string;
+  /** What the visitor is asked */
+  ask: string;
+  /** Optional line shown between the question and the options */
+  quote?: { text: string; gloss: string };
+  options: string[];
+  /** Index into options */
+  answer: number;
+  /** Headline of the answer block */
+  result: string;
+  body: string[];
+  project: string;
+  credit: string;
+  figure: FigureId;
+  links: Link[];
+}
+
+export interface WorkItem {
+  name: string;
+  what: string;
+  when: string;
+  links: Link[];
+}
+
+export interface WorkGroup {
+  title: string;
+  items: WorkItem[];
+}
+
+export interface Shot {
+  src: string;
+  alt: string;
+  name: string;
+  caption: string;
+  url: string;
+}
+
+export interface Role {
+  title: string;
+  where: string;
+  when: string;
+  detail: string;
+}
+
+export interface Post {
+  hook: string;
+  about: string;
+  url: string;
+}
+
+export interface RecordRow {
+  label: string;
+  value: string;
 }
 
 export interface PortfolioData {
   name: string;
-  title: string;
-  bio: string;
+  siteUrl: string;
   email: string;
-  socials: SocialLink[];
-  projects: Project[];
-  skills: Skill[];
-  experience: Experience[];
-  education: Education[];
-  certifications: Certification[];
+  cv: string;
+  linkedin: string;
+  github: string;
+  questions: Question[];
+  shots: Shot[];
+  work: WorkGroup[];
+  roles: Role[];
+  posts: Post[];
+  record: RecordRow[];
+  skills: RecordRow[];
 }
