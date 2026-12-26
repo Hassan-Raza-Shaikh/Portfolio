@@ -1,8 +1,8 @@
 import { portfolioData } from '@/lib/portfolioData';
 
-export default function People() {
+export default function Teaching() {
   return (
-    <section className="people" id="people">
+    <section className="teaching" id="teaching">
       <h2 className="section-title">Teaching and events</h2>
       <ul className="roles">
         {portfolioData.roles.map((r) => (

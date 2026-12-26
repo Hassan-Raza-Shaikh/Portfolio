@@ -14,9 +14,9 @@ const archivo = localFont({
   declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
 });
 
-const title = 'Hassan Raza Shaikh, AI student and builder';
+const title = 'Hassan Raza Shaikh, AI student at GIK Institute';
 const description =
-  'Third-year AI student at GIK Institute. I train models, build products people can open and use, and check if the results hold up.';
+  'I build for whoever’s stuck next to me: classmates, teachers, shopkeepers. Third-year AI student at GIK Institute.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioData.siteUrl),
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" className={archivo.variable}>
       <body>
-        <a className="skip" href="#why">
+        <a className="skip" href="#work">
           Skip to the content
         </a>
         <TimingTrack />
