@@ -1,18 +1,18 @@
 import Hero from '@/components/sections/Hero';
-import Reasons from '@/components/sections/Reasons';
+import Start from '@/components/sections/Start';
+import BuiltFor from '@/components/sections/BuiltFor';
 import Cases from '@/components/sections/Cases';
-import Work from '@/components/sections/Work';
-import People from '@/components/sections/People';
+import Teaching from '@/components/sections/Teaching';
 import Record from '@/components/sections/Record';
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Reasons />
+      <Start />
+      <BuiltFor />
       <Cases />
-      <Work />
-      <People />
+      <Teaching />
       <Record />
     </>
   );

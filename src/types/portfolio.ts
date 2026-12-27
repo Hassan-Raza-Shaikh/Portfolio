@@ -3,42 +3,33 @@ export interface Link {
   url: string;
 }
 
-export type FigureId = 'scheduler' | 'radar' | 'extra-data' | 'second-opinion' | 'ledger';
+export type FigureId = 'steps' | 'extra-data' | 'second-opinion' | 'ledger';
 
-/** One filled-in option under "Why should you notice me?" */
-export interface Reason {
-  claim: string;
-  proof: string;
-  links: Link[];
+/** Someone who was stuck, and the project that came out of it */
+export interface Person {
+  who: string;
+  project: string;
+  href: string;
 }
 
 export interface Shot {
   src: string;
   alt: string;
+  caption?: string;
 }
 
-/** A project shown in full, with its result as the headline */
+/** A project told as who it was for, what we did and what went wrong */
 export interface Case {
   id: string;
   name: string;
   headline: string;
-  body: string[];
+  stuck: string;
+  did: string;
+  wrong: string;
   credit: string;
   shot?: Shot;
   figure?: FigureId;
   links: Link[];
-}
-
-export interface WorkItem {
-  name: string;
-  what: string;
-  when: string;
-  links: Link[];
-}
-
-export interface WorkGroup {
-  title: string;
-  items: WorkItem[];
 }
 
 export interface Role {
@@ -60,9 +51,8 @@ export interface PortfolioData {
   cv: string;
   linkedin: string;
   github: string;
-  reasons: Reason[];
+  people: Person[];
   cases: Case[];
-  work: WorkGroup[];
   roles: Role[];
   record: RecordRow[];
   skills: RecordRow[];

@@ -3,8 +3,8 @@
 Hassan Raza Shaikh's portfolio, built with Next.js, TypeScript and Tailwind CSS.
 Live at [hassan-portfolio-gold.vercel.app](https://hassan-portfolio-gold.vercel.app).
 
-The site is drawn like a bubble answer sheet that's already filled in: why to notice me first,
-then six projects with their results, then everything else.
+The site is drawn like a filled-in bubble answer sheet. It's built around who each project was for:
+who was stuck, what we did, and what went wrong on the way.
 
 ## Where things are
 

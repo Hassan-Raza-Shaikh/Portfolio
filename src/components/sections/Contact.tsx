@@ -6,8 +6,8 @@ export default function Contact() {
   return (
     <footer className="contact" id="contact">
       <div>
-        <h2>Got a problem for me?</h2>
-        <p>An internship, a research idea or something you want built. I go looking for them anyway.</p>
+        <h2>What are you stuck on?</h2>
+        <p>Tell me about it, or about an internship or a research idea.</p>
         <a className="contact-email" href={`mailto:${email}`}>
           {email}
         </a>

@@ -1,55 +1,22 @@
+import Scribble from '@/components/common/Scribble';
 import type { ReactNode } from 'react';
 import BubbleRow from '@/components/common/BubbleRow';
 import type { FigureId } from '@/types/portfolio';
 
-function Scheduler() {
-  const loads = [
-    { name: 'Busy', ours: 95 },
-    { name: 'Busier', ours: 80 },
-    { name: 'Busiest', ours: 64 },
-  ];
-  return (
-    <>
-      <div className="fig-rows">
-        <div className="fig-row">
-          <span className="fig-label">The paper’s rule</span>
-          <BubbleRow total={20} filled={20} perRow={20} label="Paper's rule: 100%, 20 of 20 bubbles" />
-          <span className="fig-value">100%</span>
-        </div>
-        {loads.map((l) => (
-          <div className="fig-row" key={l.name}>
-            <span className="fig-label">Short jobs first, {l.name.toLowerCase()}</span>
-            <BubbleRow total={20} filled={l.ours / 5} perRow={20} label={`${l.name} cluster: ${l.ours}%`} />
-            <span className="fig-value">{l.ours}%</span>
-          </div>
-        ))}
-      </div>
-      <figcaption>
-        Average time to finish a job at three loads where the GPUs can’t keep up. One bubble is 5%, and fewer is
-        better.
-      </figcaption>
-    </>
-  );
-}
+const FYP_STEPS = ['Form a group', 'Send in the proposal', 'Hand in the report', 'Get a panel', 'Get marked'];
 
-function Radar() {
+function Steps() {
   return (
     <>
-      <BubbleRow
-        total={1104}
-        filled={26}
-        tinted={522}
-        perRow={48}
-        size={9}
-        gap={3}
-        label="1,104 bubbles, one per model: 26 filled, 522 tinted, 556 empty"
-      />
-      <ul className="fig-key">
-        <li className="k-fill">26 past the line</li>
-        <li className="k-tint">522 below it</li>
-        <li className="k-empty">556 don’t say</li>
-      </ul>
-      <figcaption>One bubble per model. The line is 10²⁵ operations of training compute.</figcaption>
+      <ol className="steps">
+        {FYP_STEPS.map((step, i) => (
+          <li key={step}>
+            <Scribble letter={String(i + 1)} turn={[0, 172, 8, 186, -9][i]} />
+            {step}
+          </li>
+        ))}
+      </ol>
+      <figcaption>The steps the portal takes over from paper.</figcaption>
     </>
   );
 }
@@ -83,7 +50,10 @@ function SecondOpinion() {
   return (
     <>
       <BubbleRow total={33} filled={20} perRow={11} size={34} gap={10} label="33 wrong marks, 20 of them flagged" />
-      <figcaption>Every bubble is a mark the AI got wrong. The filled ones were flagged for a person to check.</figcaption>
+      <figcaption>
+        Every bubble is a mark on the ten new scripts that didn’t match a separate blind marking, which we had Claude do
+        because there was no teacher’s mark sheet. The filled ones were flagged for a person, along with 55 false alarms.
+      </figcaption>
     </>
   );
 }
@@ -124,8 +94,7 @@ function Ledger() {
 }
 
 const FIGURES: Record<FigureId, () => ReactNode> = {
-  scheduler: Scheduler,
-  radar: Radar,
+  steps: Steps,
   'extra-data': ExtraData,
   'second-opinion': SecondOpinion,
   ledger: Ledger,
